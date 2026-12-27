@@ -348,7 +348,7 @@ body { margin: 0; color: var(--ink-muted); font-family: var(--font-ui); -webkit-
 .tile__hit:focus-visible { outline: 2px solid var(--blue); outline-offset: -4px; }
 @media (hover: hover) { .tile--phone:hover .kz-frame { transform: scale(1.04); } }
 /* Playlist covers: a wheel of square covers. The front one stands upright at the top, its neighbours tilt away along the
-   circle and run out of the tile. Every click turns the wheel one cover further, a sideways swipe or drag turns it by hand; the name below opens the playlist on Spotify. */
+   circle and run out of the tile. A click on the front cover or the name below opens the playlist on Spotify, a click beside it turns the wheel, and so does a sideways swipe or drag. */
 /* the tile takes on a light tint of the cover in front (data-tint: the cover's main colour, weighted towards its saturated parts) */
 .tile--covers { --tint: var(--tile-cream); background: var(--tile-cream); background: color-mix(in oklab, var(--tile-cream) 82%, var(--tint));
   transition: background-color .8s cubic-bezier(.2,.8,.2,1); overflow: clip; cursor: pointer; -webkit-tap-highlight-color: transparent;

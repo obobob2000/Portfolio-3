@@ -287,7 +287,7 @@ try {
       const d = Math.abs(((i - f + n + n / 2) % n) - n / 2), name = c.dataset.name;
       c.classList.toggle('is-front', i === f);
       c.tabIndex = d <= 1 ? 0 : -1;
-      c.setAttribute('aria-label', i === f ? `Playlist „${name}“ ist vorne. Nächstes Cover zeigen` : `Playlist „${name}“ nach vorne holen`);
+      c.setAttribute('aria-label', i === f ? `Playlist „${name}“ in Spotify öffnen (neuer Tab)` : `Playlist „${name}“ nach vorne holen`);
     });
     if (f !== lastFront) {
       lastFront = f; clearTimeout(swap);
@@ -351,11 +351,12 @@ try {
   };
   tile.addEventListener('pointerup', release);
   tile.addEventListener('pointercancel', release);
-  /* every click on the tile turns the wheel one cover further; only the cover on the left turns it back */
+  /* the cover in front opens its playlist on Spotify; any other click turns the wheel one cover further, the cover on the left turns it back */
   tile.addEventListener('click', e => {
     if (swiped) { swiped = false; e.preventDefault(); return; }   // that was a swipe, not a tap
     if (e.target.closest('.covers__name')) return;   // the name pill is a link to the playlist on Spotify
     const c = e.target.closest('.cover');
+    if (c && covers.indexOf(c) === mod(target)) { label.click(); return; }   // same link as the name pill
     turn(c && covers.indexOf(c) === mod(target - 1) ? -1 : 1);
   });
   /* covers reach past the tile edge; keep a focused one from scrolling the tile's content sideways */
