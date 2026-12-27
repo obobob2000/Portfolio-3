@@ -786,3 +786,17 @@ try {
 })();
 } catch (e) { console.error(e); }
 
+
+/* header: comes back when scrolling up, leaves when scrolling down; small jitters are ignored */
+(() => {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  let last = Math.max(0, scrollY);
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const y = Math.min(Math.max(0, scrollY), max); /* clamp the rubber-band scroll on iOS */
+    if (Math.abs(y - last) < 6) return;
+    header.classList.toggle('is-shown', y < last);
+    last = y;
+  }, { passive: true });
+})();

@@ -644,3 +644,9 @@ body.has-modal { overflow: hidden; }
 .imprint h1 { margin: 48px 0 32px; font-family: var(--font-display); font-size: clamp(32px, 6vw, 56px); line-height: 1.05; letter-spacing: -.03em; }
 .imprint h2 { margin: 32px 0 6px; font-size: 16px; }
 .imprint p { margin: 0; }
+
+/* The header leaves with the page on the way down and slides back in on the way up (class set in site.js).
+   It moves via top, not transform: a transform would tie the fixed star to the header. */
+.site-header { position: sticky; top: calc(-180 * var(--u)); z-index: 40; transition: top .35s cubic-bezier(.2,.8,.2,1); }
+.site-header.is-shown, .site-header:has(:focus-visible) { top: 0; }
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
