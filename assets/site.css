@@ -629,7 +629,10 @@ body.has-modal { overflow: hidden; }
 /* About overlay: role below the greeting, LinkedIn below the text */
 .about__title { margin-bottom: 0; }
 .about .about__role { margin: -10px 0 4px; font-weight: 700; color: var(--ink); }
-.about__link { align-self: flex-start; margin-top: 8px; color: var(--ink); padding: 11px 18px; }
+.about__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.about__link { color: var(--ink); padding: 11px 18px; }
+.about__link--main { background: var(--pill-bg); border-color: var(--pill-bg); color: var(--pill-ink); }
+.about__link--main:hover, .about__link--main:focus-visible { border-color: var(--pill-bg); }
 
 /* Legal line inside the footer bar's colour, below the pills */
 .legal { margin-top: calc(-100 * var(--u)); padding: 0 var(--gutter) max(24px, env(safe-area-inset-bottom)); background: var(--bar);
